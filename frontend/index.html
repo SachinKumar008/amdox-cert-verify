@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>AMDOX — Certificate Verification System</title>
+  <meta name="description" content="Verify your AMDOX Technologies internship certificate instantly. Enter your unique Certificate ID to view and download."/>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml"/>
+  <link rel="stylesheet" href="assets/css/global.css"/>
+  <link rel="stylesheet" href="assets/css/home.css"/>
+</head>
+<body>
+
+<!-- Page Loader -->
+<div id="page-loader">
+  <div class="ll"><span class="gold-text">AMDOX</span></div>
+  <p style="color:var(--n200);font-size:.8rem;letter-spacing:.15em">TECHNOLOGIES</p>
+  <div class="lb"><div class="lf"></div></div>
+</div>
+
+<!-- Particles -->
+<div class="particles-bg" id="particles"></div>
+
+<!-- ══ NAVBAR ═════════════════════════════════════════════ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo-wrap">
+      <div class="logo-icon">A</div>
+      <div><div class="logo-name">AMDOX</div><div class="logo-sub">Technologies</div></div>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#verify" class="nav-link">Verify</a>
+      <a href="#features" class="nav-link">Features</a>
+      <a href="#how" class="nav-link">How It Works</a>
+      <a href="pages/admin-login.html" class="btn btn-outline btn-sm">Admin Login</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#verify">Verify Certificate</a>
+  <a href="#features">Features</a>
+  <a href="#how">How It Works</a>
+  <a href="pages/admin-login.html">Admin Login</a>
+</div>
+
+<!-- ══ HERO ═══════════════════════════════════════════════ -->
+<section class="hero" id="verify">
+  <div class="hero-grid"></div>
+  <div class="hero-glow g1"></div>
+  <div class="hero-glow g2"></div>
+
+  <div class="hero-wrap">
+    <!-- Left: text + search -->
+    <div class="hero-left">
+      <div class="hero-badge anim-fade-up">
+        <span class="bdot"></span>Trusted Certificate Authority
+      </div>
+
+      <h1 class="hero-title anim-fade-up-1">
+        Verify Your<br/>
+        <span class="gold-text">Internship Certificate</span><br/>
+        In Seconds
+      </h1>
+
+      <p class="hero-desc anim-fade-up-2">
+        AMDOX Technologies issues secure, tamper-proof internship certificates.
+        Enter your unique ID to instantly verify, view and download your credential.
+      </p>
+
+      <!-- Search Box -->
+      <div class="search-card glass-card anim-fade-up-3">
+        <div class="sc-header">
+          <div class="sc-icon">🔍</div>
+          <div>
+            <div class="sc-title">Verify Your Certificate</div>
+            <div class="sc-sub">Enter your Certificate ID below</div>
+          </div>
+        </div>
+
+        <div class="sc-form">
+          <div class="sc-input-wrap">
+            <span class="sc-prefix">AMDOX-</span>
+            <input type="text" id="certInput" class="sc-input"
+                   placeholder="e.g. 2024-0001" autocomplete="off" spellcheck="false"/>
+          </div>
+          <button class="btn btn-primary btn-lg" id="verifyBtn" onclick="verifyCert()">
+            <span id="vBtnTxt">Verify Now</span>
+            <span id="vSpinner" class="spinner hidden"></span>
+          </button>
+        </div>
+
+        <div class="sc-hint">
+          <span>💡</span>
+          <span>Certificate ID is printed on your certificate (e.g., AMDOX-2024-0001)</span>
+        </div>
+
+        <div id="searchResult"></div>
+      </div>
+
+      <!-- Stats -->
+      <div class="hero-stats anim-fade-up-4">
+        <div class="hstat"><div class="hstat-n" data-count="2500" data-sfx="+">0</div><div class="hstat-l">Certificates Issued</div></div>
+        <div class="hstat-div"></div>
+        <div class="hstat"><div class="hstat-n" data-count="15" data-sfx="+">0</div><div class="hstat-l">Internship Domains</div></div>
+        <div class="hstat-div"></div>
+        <div class="hstat"><div class="hstat-n" data-count="100" data-sfx="%">0</div><div class="hstat-l">Tamper Proof</div></div>
+      </div>
+    </div>
+
+    <!-- Right: visual card -->
+    <div class="hero-right anim-float">
+      <div class="preview-card glass-card">
+        <div class="pc-header">
+          <div class="pc-logo">A</div>
+          <div>
+            <div style="font-weight:700;font-size:.9rem">AMDOX Technologies</div>
+            <div style="font-size:.7rem;color:var(--g400)">Certificate of Internship</div>
+          </div>
+          <span class="badge badge-success" style="margin-left:auto">✓ Verified</span>
+        </div>
+        <div class="pc-body">
+          <div class="skeleton" style="height:10px;width:55%;border-radius:5px"></div>
+          <div class="pc-name">Rahul Sharma</div>
+          <div class="skeleton" style="height:8px;width:80%;border-radius:4px;margin-top:8px"></div>
+          <div class="skeleton" style="height:8px;width:55%;border-radius:4px;margin-top:6px"></div>
+          <div style="display:flex;gap:8px;margin-top:14px">
+            <span class="badge badge-gold">Web Development</span>
+            <span class="badge badge-info">3 Months</span>
+          </div>
+        </div>
+        <div class="pc-footer">
+          <span style="font-family:var(--ff-mono);font-size:.68rem;color:var(--n200)">AMDOX-2024-0001</span>
+          <span style="font-size:.72rem;color:var(--g400)">Jan 2024 — Apr 2024</span>
+        </div>
+      </div>
+      <div class="fb fb1">🔒 Secure</div>
+      <div class="fb fb2">⚡ Instant</div>
+      <div class="fb fb3">📄 PDF Ready</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FEATURES ═══════════════════════════════════════════ -->
+<section class="features-sec" id="features">
+  <div class="container">
+    <div class="sec-hd scroll-anim">
+      <div class="sec-tag">Why Choose Us</div>
+      <h2>Built for <span class="gold-text">Trust & Efficiency</span></h2>
+      <p>Industry-grade certificate management with enterprise-level security</p>
+    </div>
+
+    <div class="feat-grid">
+      <div class="feat-card glass-card scroll-anim">
+        <div class="feat-icon">👤</div>
+        <h4>Role-Based Access</h4>
+        <p>Secure admin panel with encrypted login and JWT session management.</p>
+        <div class="feat-tags"><span>Admin Panel</span><span>JWT Auth</span></div>
+      </div>
+      <div class="feat-card glass-card scroll-anim">
+        <div class="feat-icon">📊</div>
+        <h4>Bulk Excel Upload</h4>
+        <p>Import hundreds of certificate records at once. Smart validation catches errors instantly.</p>
+        <div class="feat-tags"><span>XLSX</span><span>CSV</span></div>
+      </div>
+      <div class="feat-card glass-card scroll-anim">
+        <div class="feat-icon">🎓</div>
+        <h4>Auto Certificate Generation</h4>
+        <p>Certificates auto-populate with student data. Professional design ready to print.</p>
+        <div class="feat-tags"><span>Auto-fill</span><span>Print-ready</span></div>
+      </div>
+      <div class="feat-card glass-card scroll-anim">
+        <div class="feat-icon">🔍</div>
+        <h4>Instant Verification</h4>
+        <p>Students verify certificates via unique IDs. Real-time lookup, zero delay.</p>
+        <div class="feat-tags"><span>Public</span><span>Real-time</span></div>
+      </div>
+      <div class="feat-card glass-card scroll-anim">
+        <div class="feat-icon">⬇️</div>
+        <h4>PDF Download</h4>
+        <p>Download print-ready certificates in high-quality PDF format.</p>
+        <div class="feat-tags"><span>jsPDF</span><span>High-res</span></div>
+      </div>
+      <div class="feat-card glass-card scroll-anim">
+        <div class="feat-icon">🛡️</div>
+        <h4>Data Integrity</h4>
+        <p>Validation checks during import prevent duplicates, errors and corrupt data.</p>
+        <div class="feat-tags"><span>Validated</span><span>Encrypted</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ HOW IT WORKS ════════════════════════════════════════ -->
+<section class="how-sec" id="how">
+  <div class="container">
+    <div class="sec-hd scroll-anim">
+      <div class="sec-tag">Process</div>
+      <h2>How It <span class="gold-text">Works</span></h2>
+      <p>Three simple steps to verify your internship certificate</p>
+    </div>
+    <div class="steps-row">
+      <div class="step scroll-anim">
+        <div class="step-num">01</div>
+        <div class="step-icon">🆔</div>
+        <h4>Enter Certificate ID</h4>
+        <p>Type your unique certificate ID exactly as printed on your document.</p>
+      </div>
+      <div class="step-arr">→</div>
+      <div class="step scroll-anim">
+        <div class="step-num">02</div>
+        <div class="step-icon">🔎</div>
+        <h4>Instant Verification</h4>
+        <p>Our system fetches and displays all your certificate details in milliseconds.</p>
+      </div>
+      <div class="step-arr">→</div>
+      <div class="step scroll-anim">
+        <div class="step-num">03</div>
+        <div class="step-icon">📥</div>
+        <h4>Download PDF</h4>
+        <p>Preview your certificate and download it as a high-quality printable PDF.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo-wrap" style="margin-bottom:14px">
+          <div class="logo-icon">A</div>
+          <div><div class="logo-name">AMDOX</div><div class="logo-sub">Technologies</div></div>
+        </div>
+        <p style="font-size:.88rem;color:var(--n200);max-width:280px;line-height:1.6">
+          Empowering students with verified credentials and trusted internship experiences.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h5>Quick Links</h5>
+        <a href="#verify">Verify Certificate</a>
+        <a href="#features">Features</a>
+        <a href="pages/admin-login.html">Admin Login</a>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <span>info@amdox.in</span>
+        <span>www.amdox.in</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 AMDOX Technologies. All rights reserved.</span>
+      <span>Designed with ♥ for excellence</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/utils.js"></script>
+<script src="assets/js/home.js"></script>
+</body>
+</html>

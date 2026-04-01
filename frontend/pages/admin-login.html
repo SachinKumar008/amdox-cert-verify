@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Admin Login — AMDOX</title>
+  <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml"/>
+  <link rel="stylesheet" href="../assets/css/global.css"/>
+  <link rel="stylesheet" href="../assets/css/auth.css"/>
+</head>
+<body>
+<div id="page-loader"><div class="ll"><span class="gold-text">AMDOX</span></div><p style="color:var(--n200);font-size:.8rem;letter-spacing:.15em">TECHNOLOGIES</p><div class="lb"><div class="lf"></div></div></div>
+<div class="particles-bg" id="particles"></div>
+<div class="auth-wrap">
+  <!-- Left -->
+  <div class="auth-left">
+    <div class="auth-lc">
+      <a href="../index.html" class="logo-wrap" style="margin-bottom:44px;display:flex">
+        <div class="logo-icon">A</div>
+        <div><div class="logo-name">AMDOX</div><div class="logo-sub">Technologies</div></div>
+      </a>
+      <h1 class="auth-title">Certificate<br/><span class="gold-text">Management</span><br/>System</h1>
+      <p class="auth-desc">Streamline internship certificate issuance and verification with enterprise-grade security.</p>
+      <div class="auth-feats">
+        <div class="auth-feat"><span class="af-icon">📊</span><div><div class="af-title">Bulk Excel Upload</div><div class="af-desc">Import hundreds of records instantly</div></div></div>
+        <div class="auth-feat"><span class="af-icon">🎓</span><div><div class="af-title">Auto Certificates</div><div class="af-desc">Professional PDF generation on-demand</div></div></div>
+        <div class="auth-feat"><span class="af-icon">🛡️</span><div><div class="af-title">Secure & Reliable</div><div class="af-desc">JWT auth + encrypted storage</div></div></div>
+      </div>
+    </div>
+  </div>
+  <!-- Right -->
+  <div class="auth-right">
+    <div class="auth-card glass-card">
+      <div class="auth-card-hd"><h2>Welcome back</h2><p>Sign in to access the admin panel</p></div>
+      <form id="loginForm" autocomplete="on">
+        <div class="input-group" style="margin-bottom:18px">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" class="input" placeholder="admin@amdox.in" autocomplete="email" required/>
+        </div>
+        <div class="input-group">
+          <label for="password">Password</label>
+          <div class="pw-wrap">
+            <input type="password" id="password" class="input" placeholder="Enter your password" autocomplete="current-password" required/>
+            <button type="button" class="pw-toggle" id="pwToggle">👁</button>
+          </div>
+        </div>
+        <div id="loginError" class="form-err hidden"></div>
+        <button type="submit" class="btn btn-primary w-full btn-lg" id="loginBtn" style="margin-top:22px">
+          <span id="loginBtnText">Sign In</span>
+          <span id="loginSpinner" class="spinner hidden"></span>
+        </button>
+      </form>
+      <div class="auth-div"><span>or</span></div>
+      <a href="../index.html" class="btn btn-ghost w-full">← Back to Verification Portal</a>
+      <p class="auth-note">Need an account? Contact your system administrator.</p>
+    </div>
+  </div>
+</div>
+<script src="../assets/js/utils.js"></script>
+<script src="../assets/js/auth.js"></script>
+</body>
+</html>

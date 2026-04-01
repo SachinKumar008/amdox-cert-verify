@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Upload Certificates — AMDOX Admin</title>
+  <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml"/>
+  <link rel="stylesheet" href="../assets/css/global.css"/>
+  <link rel="stylesheet" href="../assets/css/admin.css"/>
+</head>
+<body>
+<div id="page-loader"><div class="ll"><span class="gold-text">AMDOX</span></div><p style="color:var(--n200);font-size:.8rem;letter-spacing:.15em">TECHNOLOGIES</p><div class="lb"><div class="lf"></div></div></div>
+<div class="admin-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-header"><div class="logo-wrap"><div class="logo-icon">A</div><div><div class="logo-name">AMDOX</div><div class="logo-sub">Technologies</div></div></div><button class="sb-close" id="sidebarClose">✕</button></div>
+    <nav class="sb-nav">
+      <div class="nav-sec-lbl">Main</div>
+      <a href="admin-dashboard.html" class="nav-item"><span class="nav-icon">📊</span><span>Dashboard</span></a>
+      <a href="admin-upload.html"    class="nav-item active"><span class="nav-icon">📤</span><span>Upload Certificates</span></a>
+      <a href="admin-students.html"  class="nav-item"><span class="nav-icon">🎓</span><span>Manage Certificates</span></a>
+      <div class="nav-sec-lbl" style="margin-top:14px">System</div>
+      <a href="../index.html" class="nav-item" target="_blank"><span class="nav-icon">🔍</span><span>Verification Portal</span></a>
+      <button class="nav-item nav-item-danger" onclick="auth.logout()"><span class="nav-icon">🚪</span><span>Logout</span></button>
+    </nav>
+    <div class="sb-footer"><div class="sb-admin"><div class="sb-avatar" id="adminAvatarSidebar">A</div><div><div class="sb-name" id="adminNameSidebar">Admin</div><div class="sb-role">Administrator</div></div></div></div>
+  </aside>
+  <main class="admin-main">
+    <header class="topbar">
+      <div class="topbar-l"><button class="menu-btn" id="menuBtn">☰</button><div><h1 class="pg-title">Upload Certificates</h1><p class="pg-sub">Bulk import from Excel or CSV</p></div></div>
+      <div class="topbar-r"><div class="topbar-date" id="topbarDate"></div><span id="adminNameTop" class="text-gold text-sm"></span></div>
+    </header>
+    <div class="admin-content">
+      <div style="max-width:780px">
+        <!-- Upload card -->
+        <div class="glass-card" style="padding:28px;margin-bottom:22px">
+          <h3 style="font-family:var(--ff-disp);margin-bottom:5px">Import Excel File</h3>
+          <p class="text-muted text-sm" style="margin-bottom:24px">Upload .xlsx, .xls, or .csv with student internship data</p>
+          <!-- Dropzone -->
+          <div class="dropzone" id="dropzone">
+            <input type="file" id="fileInput" accept=".xlsx,.xls,.csv"/>
+            <div class="dz-icon">📊</div>
+            <h3>Drag & drop your file here</h3>
+            <p>or click to browse from your computer</p>
+            <div style="display:flex;gap:8px;justify-content:center">
+              <span class="badge badge-gold">.xlsx</span>
+              <span class="badge badge-gold">.xls</span>
+              <span class="badge badge-info">.csv</span>
+            </div>
+            <p style="font-size:.72rem;color:var(--n300);margin-top:10px">Maximum file size: 10MB</p>
+          </div>
+          <!-- File selected -->
+          <div class="file-sel hidden" id="fileSelected">
+            <div style="font-size:1.8rem">📄</div>
+            <div style="flex:1">
+              <div class="file-sel-name" id="selectedFileName"></div>
+              <div class="file-sel-size" id="selectedFileSize"></div>
+            </div>
+            <button class="btn btn-ghost btn-sm" onclick="clearFile()">✕ Remove</button>
+          </div>
+          <!-- Progress -->
+          <div class="up-prog" id="uploadProgress">
+            <div style="display:flex;justify-content:space-between;font-size:.83rem;margin-bottom:5px">
+              <span>Uploading and processing...</span><span id="progressPct">0%</span>
+            </div>
+            <div class="prog-bg"><div class="prog-fill" id="progressBar"></div></div>
+          </div>
+          <!-- Result -->
+          <div id="uploadResult"></div>
+          <!-- Buttons -->
+          <div style="margin-top:22px;display:flex;gap:10px">
+            <button class="btn btn-primary btn-lg" id="uploadBtn" onclick="uploadFile()" disabled>
+              <span id="uploadBtnText">📤 Upload & Import</span>
+              <span id="uploadSpinner" class="spinner hidden"></span>
+            </button>
+            <button class="btn btn-ghost btn-lg" onclick="clearFile()">Clear</button>
+          </div>
+        </div>
+        <!-- Template -->
+        <div class="tmpl-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+            <h4 style="font-weight:700">📋 Excel Template Format</h4>
+            <button class="btn btn-outline btn-sm" onclick="downloadTemplate()">⬇ Download Template</button>
+          </div>
+          <p class="text-muted text-sm" style="margin-bottom:14px">First row must be column headers exactly as shown:</p>
+          <div class="tmpl-cols">
+            <div class="tmpl-col">certificate_id<div class="tmpl-req">* Required</div></div>
+            <div class="tmpl-col">student_name<div class="tmpl-req">* Required</div></div>
+            <div class="tmpl-col">domain<div class="tmpl-req">* Required</div></div>
+            <div class="tmpl-col">start_date<div class="tmpl-req">* Required</div></div>
+            <div class="tmpl-col">end_date<div class="tmpl-req">* Required</div></div>
+            <div class="tmpl-col">email<div class="tmpl-opt">Optional</div></div>
+            <div class="tmpl-col">duration<div class="tmpl-opt">Optional</div></div>
+            <div class="tmpl-col">grade<div class="tmpl-opt">Optional</div></div>
+          </div>
+          <div style="margin-top:14px;padding:12px 14px;background:rgba(212,160,23,.05);border:1px solid rgba(212,160,23,.2);border-radius:var(--r-sm)">
+            <p class="text-sm" style="color:var(--g300)">💡 <strong>Date format:</strong> Use YYYY-MM-DD (e.g. 2024-01-15) or DD/MM/YYYY. Duplicate Certificate IDs will be updated, not duplicated.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="../assets/js/utils.js"></script>
+<script src="../assets/js/admin-common.js"></script>
+<script src="../assets/js/upload.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Manage Certificates — AMDOX Admin</title>
+  <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml"/>
+  <link rel="stylesheet" href="../assets/css/global.css"/>
+  <link rel="stylesheet" href="../assets/css/admin.css"/>
+</head>
+<body>
+<div id="page-loader"><div class="ll"><span class="gold-text">AMDOX</span></div><p style="color:var(--n200);font-size:.8rem;letter-spacing:.15em">TECHNOLOGIES</p><div class="lb"><div class="lf"></div></div></div>
+<div class="admin-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-header"><div class="logo-wrap"><div class="logo-icon">A</div><div><div class="logo-name">AMDOX</div><div class="logo-sub">Technologies</div></div></div><button class="sb-close" id="sidebarClose">✕</button></div>
+    <nav class="sb-nav">
+      <div class="nav-sec-lbl">Main</div>
+      <a href="admin-dashboard.html" class="nav-item"><span class="nav-icon">📊</span><span>Dashboard</span></a>
+      <a href="admin-upload.html"    class="nav-item"><span class="nav-icon">📤</span><span>Upload Certificates</span></a>
+      <a href="admin-students.html"  class="nav-item active"><span class="nav-icon">🎓</span><span>Manage Certificates</span></a>
+      <div class="nav-sec-lbl" style="margin-top:14px">System</div>
+      <a href="../index.html" class="nav-item" target="_blank"><span class="nav-icon">🔍</span><span>Verification Portal</span></a>
+      <button class="nav-item nav-item-danger" onclick="auth.logout()"><span class="nav-icon">🚪</span><span>Logout</span></button>
+    </nav>
+    <div class="sb-footer"><div class="sb-admin"><div class="sb-avatar" id="adminAvatarSidebar">A</div><div><div class="sb-name" id="adminNameSidebar">Admin</div><div class="sb-role">Administrator</div></div></div></div>
+  </aside>
+  <main class="admin-main">
+    <header class="topbar">
+      <div class="topbar-l"><button class="menu-btn" id="menuBtn">☰</button><div><h1 class="pg-title">Manage Certificates</h1><p class="pg-sub">Search, view and manage all records</p></div></div>
+      <div class="topbar-r">
+        <div class="topbar-date" id="topbarDate"></div>
+        <button class="btn btn-outline btn-sm" onclick="exportCSV()">⬇ Export CSV</button>
+        <a href="admin-upload.html" class="btn btn-primary btn-sm">+ Upload Excel</a>
+      </div>
+    </header>
+    <div class="admin-content">
+      <div class="glass-card" style="padding:24px">
+        <!-- Filters -->
+        <div class="filter-bar">
+          <input type="text" id="searchInput" class="input" placeholder="🔍 Search by name, ID or email..." style="max-width:280px"/>
+          <select id="domainFilter" class="filter-sel"><option value="">All Domains</option></select>
+          <select id="statusFilter" class="filter-sel"><option value="">All Status</option><option value="true">Active</option><option value="false">Inactive</option></select>
+          <button class="btn btn-ghost btn-sm" onclick="resetFilters()">↺ Reset</button>
+          <div style="margin-left:auto"><span class="text-muted text-sm" id="totalCount">Loading...</span></div>
+        </div>
+        <!-- Table -->
+        <div class="table-wrapper">
+          <table>
+            <thead><tr>
+              <th>Certificate ID</th><th>Student Name</th><th>Domain</th>
+              <th>Start Date</th><th>End Date</th><th>Grade</th>
+              <th>Status</th><th>Downloads</th><th>Actions</th>
+            </tr></thead>
+            <tbody id="certTableBody">
+              <tr><td colspan="9" style="text-align:center;padding:48px">
+                <div class="spinner spinner-lg" style="margin:0 auto;border-top-color:var(--g400)"></div>
+              </td></tr>
+            </tbody>
+          </table>
+        </div>
+        <!-- Pagination -->
+        <div class="pagination">
+          <div class="pg-info" id="paginationInfo"></div>
+          <div class="pg-btns" id="paginationBtns"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<!-- Delete Modal -->
+<div id="deleteModal" class="modal-backdrop">
+  <div class="glass-card modal-card">
+    <div style="font-size:3rem;margin-bottom:14px">⚠️</div>
+    <h3 style="margin-bottom:8px">Delete Certificate?</h3>
+    <p class="text-muted text-sm" style="margin-bottom:22px">This action cannot be undone. The certificate record will be permanently removed.</p>
+    <div style="display:flex;gap:10px;justify-content:center">
+      <button class="btn btn-ghost" onclick="closeDeleteModal()">Cancel</button>
+      <button class="btn btn-danger" id="confirmDeleteBtn">Yes, Delete</button>
+    </div>
+  </div>
+</div>
+<script src="../assets/js/utils.js"></script>
+<script src="../assets/js/admin-common.js"></script>
+<script src="../assets/js/students.js"></script>
+</body>
+</html>

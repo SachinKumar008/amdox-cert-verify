@@ -1,0 +1,29 @@
+# Dependencies - never commit these
+node_modules/
+backend/node_modules/
+
+# Environment files - NEVER commit .env (contains passwords!)
+.env
+backend/.env
+*.env.local
+*.env.production
+
+# Next.js build output
+backend/.next/
+backend/out/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/settings.json
+.idea/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Temp
+backend/tmp/
